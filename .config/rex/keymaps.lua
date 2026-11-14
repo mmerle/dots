@@ -1,3 +1,4 @@
+rex.bind("cmd+shift+r", "session.rename")
 rex.mode("layout", { exclusive = true })
 rex.bind("cmd+shift+l", "client.mode.enter", { name = "layout" })
 rex.bind("layout/=", "pane.balance")
