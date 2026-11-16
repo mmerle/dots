@@ -9,6 +9,9 @@
   "defaultThinkingLevel": "low",
   "hideThinkingBlock": true,
   "quietStartup": true,
+  "subagents": {
+    "defaultModel": "openai-codex/gpt-6.1-sol"
+  },
   "packages": [
     {
       "source": "npm:@plannotator/pi-extension",
