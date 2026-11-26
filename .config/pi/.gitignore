@@ -1,5 +1,5 @@
 agent/auth.json
-agent/mcp*
+agent/mcp-auth.json
 agent/pi-subagents/
 agent/pi-web-access/
 agent/models-store.json
