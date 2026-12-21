@@ -77,6 +77,7 @@ alias reload='exec $SHELL -l'
 alias tmr='transmission-remote'
 alias npm='pnpm'
 alias npx='pnpm dlx'
+alias cpwd='printf "%s" "$PWD" | pbcopy'
 
 # abbreviations
 abbr ta 'tmux attach'
