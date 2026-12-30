@@ -1,6 +1,9 @@
 rex.bind("cmd+shift+r", "session.rename")
+
+local layout_key = "cmd+shift+l"
 rex.mode("layout", { exclusive = true })
-rex.bind("cmd+shift+l", "client.mode.enter", { name = "layout" })
+rex.bind(layout_key, "client.mode.enter", { name = "layout" })
+rex.bind("layout/" .. layout_key, "client.mode.exit")
 rex.bind("layout/=", "pane.balance")
 
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do

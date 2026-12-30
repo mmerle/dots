@@ -1,5 +1,6 @@
 require("actions.git")
 require("actions.files")
+require("actions.projects")
 require("actions.review")
 require("keymaps")
 require("extensions.navigator").setup()
