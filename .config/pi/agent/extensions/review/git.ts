@@ -63,14 +63,19 @@ export const saveRun = (root: string, sessionId: string, after: Snapshot) =>
   git(root, ['update-ref', sessionRef(sessionId), after.commit]);
 
 export async function scopeArgs(scope: string, root: string, sessionId: string): Promise<string[]> {
-  if (scope === 'uncommitted') return ['-w'];
+  if (scope === 'uncommitted') {
+    if (!(await git(root, ['status', '--porcelain', '--untracked-files=normal'])))
+      throw new Error('No uncommitted changes to review.');
+    return [];
+  }
   if (scope === 'last') {
     const ref = sessionRef(sessionId);
     const [after, before] = (await git(root, ['rev-parse', ref, `${ref}^`]).catch(() => '')).split(
-      '\n',
+      '\n'
     );
     if (!before) throw new Error('No agent file changes recorded in this session yet.');
-    return ['-r', `${before}..${after}`];
+    // The after snapshot's parent is the before snapshot, not the checkout's HEAD
+    return ['--commit', after];
   }
   const remoteHead = await git(root, [
     'symbolic-ref',
@@ -79,13 +84,10 @@ export async function scopeArgs(scope: string, root: string, sessionId: string):
     'refs/remotes/origin/HEAD',
   ]).catch(() => '');
   for (const ref of [remoteHead, 'origin/main', 'origin/master', 'main', 'master'].filter(
-    Boolean,
+    Boolean
   )) {
     const base = await git(root, ['merge-base', 'HEAD', ref]).catch(() => '');
-    if (base)
-      return base === (await git(root, ['rev-parse', 'HEAD']))
-        ? ['-w']
-        : ['-r', `${base}..HEAD`, '-w'];
+    if (base) return ['--base', ref];
   }
   throw new Error('No default branch (origin/HEAD, main, or master) to compare against.');
 }

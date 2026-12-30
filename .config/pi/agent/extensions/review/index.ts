@@ -15,6 +15,8 @@ function completeArgs(prefix: string) {
 
 export default function review(pi: ExtensionAPI) {
   let pending: { root: string; sessionId: string; before: Snapshot } | undefined;
+  const session = new AbortController();
+  pi.on('session_shutdown', () => session.abort());
 
   pi.on('before_agent_start', async (_event, ctx) => {
     const root = !pending && (await findRepoRoot(ctx.cwd));
@@ -31,26 +33,30 @@ export default function review(pi: ExtensionAPI) {
     if (after && after.tree !== run.before.tree) await saveRun(run.root, run.sessionId, after);
   });
 
+  const usage = `${SCOPES.join('|')} [${MODES.filter((mode) => mode !== 'inline').join('|')}]`;
   pi.registerCommand('review', {
-    description: 'Review in tuicr: last | uncommitted | branch [split | float]',
+    description: `Review in Plannotator TUI: ${usage}`,
     getArgumentCompletions: completeArgs,
     handler: async (args, ctx) => {
       const warn = (message: string) => ctx.ui.notify(message, 'warning');
-      const [scope = '', mode = 'inline', extra] = args.trim().split(/\s+/);
-      if (!SCOPES.includes(scope) || !MODES.includes(mode) || extra)
-        return warn('Usage: /review last|uncommitted|branch [split|float]');
+      const report = (error: Error) => {
+        if (!session.signal.aborted) warn(error.message);
+      };
+      const [scope = '', placement = 'inline', extra] = args.trim().split(/\s+/);
+      const mode = MODES.find((mode) => mode === placement);
+      if (!SCOPES.includes(scope) || !mode || extra)
+        return warn(`Usage: /review ${usage}`);
+      if (ctx.mode !== 'tui') return warn('Review requires an interactive Pi terminal.');
       if (!ctx.isIdle()) return warn('Wait for the agent to finish.');
       const root = await findRepoRoot(ctx.cwd);
       if (!root) return warn('Not inside a Git repository.');
       try {
-        await openReview(
-          ctx,
-          mode,
-          root,
-          await scopeArgs(scope, root, ctx.sessionManager.getSessionId()),
-        );
+        const args = await scopeArgs(scope, root, ctx.sessionManager.getSessionId());
+        const running = openReview(ctx, mode, root, args, session.signal);
+        if (mode === 'inline') await running;
+        else void running.catch(report);
       } catch (error) {
-        warn((error as Error).message);
+        report(error as Error);
       }
     },
   });
