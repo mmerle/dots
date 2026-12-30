@@ -1,16 +1,16 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.12.0",
   "theme": "flora-light/flora-dark",
   "editorPaddingX": 1,
   "externalEditor": "nvim",
-  "defaultProvider": "openai",
-  "defaultModel": "gpt-6.1-sol",
-  "defaultThinkingLevel": "low",
+  "defaultProvider": "claude-bridge",
+  "defaultModel": "claude-opus-5-6",
+  "defaultThinkingLevel": "medium",
   "hideThinkingBlock": true,
   "quietStartup": true,
   "subagents": {
-    "defaultModel": "openai-codex/gpt-6.1-sol"
+    "defaultModel": "claude-bridge/claude-sonnet-5-6"
   },
   "packages": [
     {
@@ -25,7 +25,8 @@
     "npm:pi-vim"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.88.1"
-  }
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0"
+  },
+  "deviceId": "e34dc017-68db-4087-8629-cf6e7b0a3fb2"
 }
