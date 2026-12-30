@@ -22,6 +22,7 @@ brew "git"
 brew "git-delta"
 brew "lazygit"
 brew "mas"
+brew "mddog"
 brew "mosh"
 brew "neovim", args: ["HEAD"]
 brew "node"
