@@ -12,7 +12,8 @@
         "--channel",
         "canary",
         "--no-usage-statistics",
-        "--no-performance-crux"
+        "--no-performance-crux",
+        "--isolated"
       ]
     },
     "svelte": {
@@ -42,6 +43,11 @@
     },
     "arena": {
       "url": "https://mcp.are.na/mcp",
+      "enabled": false
+    },
+    "paper": {
+      "command": "~/.paper/bin/paper",
+      "args": ["mcp"],
       "enabled": false
     }
   }
