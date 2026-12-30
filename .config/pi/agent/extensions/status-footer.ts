@@ -54,7 +54,6 @@ export default function statusFooter(pi: ExtensionAPI) {
             theme.fg('accent', modelName + effort),
             theme.fg('success', cwd),
             theme.fg('warning', session),
-            footerData.getExtensionStatuses().get('preset'),
           ]
             .filter(Boolean)
             .join(separator);
