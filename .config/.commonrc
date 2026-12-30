@@ -1,0 +1,65 @@
+export XDG_CACHE_HOME=$HOME/.cache
+export XDG_CONFIG_HOME=$HOME/.config
+export XDG_DATA_HOME=$HOME/.local/share
+export XDG_STATE_HOME=$HOME/.local/state
+
+export EDITOR="nvim"
+export MANPAGER="nvim -c +Man!"
+export FZF_DEFAULT_OPTS_FILE="$XDG_CONFIG_HOME/fzf/fzfrc"
+export HOMEBREW_NO_ENV_HINTS=1
+export HOMEBREW_NO_EMOJI=1
+export HOMEBREW_NO_ANALYTICS=1
+
+if [ -n "${ZSH_VERSION-}" ]; then
+  rc_shell='zsh'
+elif [ -n "${BASH_VERSION-}" ]; then
+  rc_shell='bash'
+else
+  rc_shell='sh'
+fi
+
+case "$rc_shell" in
+  zsh)
+    setopt PROMPT_SUBST
+    PROMPT='%~%F{black}$(prompt_git_branch)%f> ' ;;
+  bash) PS1='\w\[\e[30m\]$(prompt_git_branch)\[\e[00m\]> ' ;;
+esac
+
+prompt_git_branch() {
+  branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) && printf ':%s' "$branch"
+}
+
+y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+  command rm -f -- "$tmp"
+}
+
+set -o vi
+
+alias v='nvim'
+alias g='git'
+alias lg='lazygit'
+alias p='pnpm'
+alias cpwd='printf "%s" "$PWD" | pbcopy'
+alias ls='ls -F --color=auto'
+alias la='ls -aF --color=auto'
+alias ll='ls -F -lav --color=auto'
+alias reload='exec $SHELL -l'
+alias ta='tmux attach'
+alias tn='tmux new -A -s "$(basename "$PWD" | tr . _)"'
+alias ts='tmux ls'
+
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init "$rc_shell")"
+fi
+
+export PNPM_HOME="$XDG_DATA_HOME/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+
+# vim: set ft=sh :

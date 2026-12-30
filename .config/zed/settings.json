@@ -1,4 +1,8 @@
 {
+  "suggest_extensions": false,
+  "on_new_window": "empty_tab",
+  "diff_view_style": "split",
+  "cli_default_open_behavior": "new_window",
   "telemetry": {
     "diagnostics": false,
     "metrics": false,
@@ -8,8 +12,8 @@
   "tab_size": 2,
   "theme": {
     "mode": "system",
-    "dark": "Min Dark (Solid)",
-    "light": "Min Light (Solid)",
+    "dark": "Flora Dimmed",
+    "light": "Flora Light",
   },
   "use_smartcase_search": true,
   // formatting
@@ -23,6 +27,7 @@
   "use_system_path_prompts": false,
   "show_whitespaces": "trailing",
   "inline_code_actions": false,
+  "zoomed_padding": false,
   "scrollbar": {
     "show": "never",
   },
@@ -35,6 +40,9 @@
   "tab_bar": {
     "show": true,
     "show_nav_history_buttons": false,
+  },
+  "tab_switcher": {
+    "show_file_preview": false,
   },
   "tabs": {
     "file_icons": false,
@@ -52,7 +60,8 @@
   "git": {
     "path_style": "file_name_first",
     "inline_blame": {
-      "enabled": false,
+      "enabled": true,
+      "location": "status_bar",
     },
   },
   "search": {
@@ -72,7 +81,7 @@
     "selections_menu": false,
   },
   "title_bar": {
-    "show_branch_icon": true,
+    "show_branch_status_icon": true,
     "show_user_picture": false,
   },
   // vim
@@ -85,41 +94,71 @@
   "which_key": { "enabled": true },
   // llm
   "edit_predictions": {
-    "provider": "none"
+    "allow_data_collection": "no",
+    "provider": "none",
   },
   "agent": {
-    "dock": "right",
+    "threads_sidebar": {
+      "default_width": 250.0,
+    },
+    "default_width": 500.0,
+    "flexible": false,
+    "expand_terminal_card": false,
+    "expand_edit_card": false,
+    "notify_when_agent_waiting": "never",
+    "default_profile": "write",
+    "enable_feedback": false,
+    "single_file_review": true,
+    "show_turn_stats": true,
+    "dock": "left",
     "use_modifier_to_send": true,
     "default_model": {
-      "provider": "openai",
-      "model": "gpt-5.2",
+      "effort": "medium",
+      "enable_thinking": true,
+      "provider": "openai-subscribed",
+      "model": "gpt-6-sol",
     },
     "inline_assistant_model": {
-      "provider": "openai",
-      "model": "gpt-5.2",
+      "provider": "openai-subscribed",
+      "model": "gpt-6-sol",
     },
     "commit_message_model": {
-      "provider": "openai",
-      "model": "gpt-5-nano",
+      "provider": "openai-subscribed",
+      "model": "gpt-6-luna",
     },
   },
   "agent_servers": {
-    "codex": {
-      "favorite_models": [
-        "gpt-5.2-codex/xhigh",
-        "gpt-5.2-codex/high"
-      ],
+    "pi-acp": {
+      "default_config_options": {
+        "thought_level": "low",
+        "model": "openai-codex/gpt-6-sol",
+      },
+      "type": "registry",
+    },
+    "opencode": {
+      "default_config_options": {
+        "effort": "medium",
+        "model": "openai/gpt-6-sol",
+      },
+      "type": "registry",
+    },
+    "codex-acp": {
+      "favorite_config_option_values": {
+        "model": ["gpt-6-sol"],
+      },
+      "default_config_options": {
+        "fast-mode": false,
+        "mode": "agent",
+        "reasoning_effort": "medium",
+        "model": "gpt-6-sol",
+      },
+      "type": "registry",
     },
   },
   "context_servers": {
-      "context7": {
-        "url": "https://mcp.context7.com/mcp",
-        "settings": {},
-      },
-      "playwright": {
-        "command": "npx",
-        "args": ["-y", "@playwright/mcp@latest", "--isolated", "--browser", "webkit"],
-      }
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+    },
   },
   // panels
   "project_panel": {
@@ -130,7 +169,7 @@
     "indent_size": 12.0,
     "hide_root": true,
     "file_icons": false,
-    "folder_icons": false,
+    "folder_indicator": "chevron",
     "show_diagnostics": "off",
   },
   "git_panel": {
@@ -138,19 +177,22 @@
     "status_style": "icon",
     "dock": "right",
     "collapse_untracked_diff": false,
-    "sort_by_path": false,
   },
   "outline_panel": {
     "dock": "right",
     "indent_size": 12.0,
-    "folder_icons": false,
     "file_icons": false,
+    "folder_indicator": "chevron",
   },
   "collaboration_panel": {
+    "dock": "left",
     "button": false,
   },
-  "notification_panel": {
-    "button": false,
+  // lang specific
+  "languages": {
+    "TypeScript": {
+      "language_servers": ["!tailwindcss-language-server", "..."],
+    },
   },
   // filetypes
   "file_types": {
@@ -161,9 +203,14 @@
   // profiles
   "profiles": {
     "work": {
-      "tab_size": 4,
-      "preferred_line_length": 100,
-      "format_on_save": "off",
+      "settings": {
+        "tab_size": 4,
+        "preferred_line_length": 100,
+        "format_on_save": "modifications_if_available",
+        "sticky_scroll": {
+          "enabled": false,
+        },
+      },
     },
   },
 }

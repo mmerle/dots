@@ -3,8 +3,7 @@ local api = vim.api
 
 local PAD = ' '
 local SEP = '%='
-local SBAR =
-{ '▔', '🮂', '🬂', '🮃', '▀', '▄', '▃', '🬭', '▂', '▁' }
+local SBAR = { '▔', '🮂', '🬂', '🮃', '▀', '▄', '▃', '🬭', '▂', '▁' }
 
 local ORDER = {
   'pad',
@@ -37,31 +36,28 @@ end
 
 -- branch
 local function get_branch()
-  if vim.fn.isdirectory('.git') ~= 0 then
-    local branch = vim.fn.system("git branch --show-current | tr -d '\n'")
-    return '[' .. branch .. ']'
-  end
+  local branch = vim.b.gitsigns_head
+  if branch and branch ~= '' then return '[' .. branch .. ']' end
   return ''
 end
 
 -- error
 local function diagnostic_error_status()
-  local num_errors = #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.ERROR })
+  local num_errors = vim.diagnostic.count(0)[vim.diagnostic.severity.ERROR] or 0
   if num_errors > 0 then return '● ' .. num_errors end
   return ''
 end
 
 -- warning
 local function diagnostic_warn_status()
-  local num_warnings = #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.WARN })
+  local num_warnings = vim.diagnostic.count(0)[vim.diagnostic.severity.WARN] or 0
   if num_warnings > 0 then return '● ' .. num_warnings end
   return ''
 end
 
 -- harpoon
 local function harpoon_status()
-  local Harpoonline = require('harpoonline')
-  return Harpoonline.format()
+  return require('extensions.harpoonline').format()
 end
 
 -- scrollbar

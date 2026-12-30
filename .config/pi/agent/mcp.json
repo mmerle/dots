@@ -1,0 +1,54 @@
+{
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp/oauth"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--headless",
+        "--channel",
+        "canary",
+        "--no-usage-statistics",
+        "--no-performance-crux",
+        "--isolated"
+      ]
+    },
+    "svelte": {
+      "url": "https://mcp.svelte.dev/mcp",
+      "enabled": false
+    },
+    "astro-docs": {
+      "url": "https://mcp.docs.astro.build/mcp",
+      "enabled": false
+    },
+    "cloudflare-api": {
+      "url": "https://mcp.cloudflare.com/mcp",
+      "enabled": false
+    },
+    "sanity": {
+      "url": "https://mcp.sanity.io",
+      "enabled": false
+    },
+    "blender": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp",
+        "blender-mcp"
+      ],
+      "enabled": false
+    },
+    "arena": {
+      "url": "https://mcp.are.na/mcp",
+      "enabled": false
+    },
+    "paper": {
+      "command": "~/.paper/bin/paper",
+      "args": ["mcp"],
+      "enabled": false
+    }
+  }
+}

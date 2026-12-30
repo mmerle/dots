@@ -1,0 +1,18 @@
+{
+  "tui.input.copy": [],
+  "tui.editor.yank": [],
+  "tui.input.submit": "ctrl+enter",
+  "tui.input.newLine": ["enter", "shift+enter"],
+  "tui.input.tab": ["tab", "ctrl+y"],
+  "tui.select.up": ["up", "ctrl+k"],
+  "tui.select.down": ["down", "ctrl+j"],
+  "tui.altScreen.previousPrompt": "ctrl+u",
+  "tui.altScreen.nextPrompt": "ctrl+d",
+  "app.model.select": "ctrl+a",
+  "app.editor.external": "ctrl+e",
+  "app.thinking.cycle": "ctrl+t",
+  "app.thinking.toggle": [],
+  "app.session.resume": "ctrl+r",
+  "app.session.rename": "ctrl+shift+r",
+  "app.exit": ["ctrl+q"]
+}

@@ -1,0 +1,13 @@
+agent/auth.json
+agent/mcp-auth.json
+agent/pi-subagents/
+agent/pi-web-access/
+agent/models-store.json
+agent/sessions/
+agent/missions/
+agent/trust.json
+agent/fff/
+agent/npm/
+pi-acp/
+agent/themes/
+agent/claude-bridge*
