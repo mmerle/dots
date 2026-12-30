@@ -697,6 +697,7 @@ later(function()
 
   local harpoon = require('harpoon')
   harpoon:setup({ settings = { save_on_toggle = true } })
+  require('extensions.harpoonline').setup({ on_update = function() vim.cmd.redrawstatus() end })
   map('n', 'ma', function() harpoon:list():add() end, { desc = 'Add current file to mark list' })
   map('n', '<leader>m', function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = 'Toggle quick mark list' })
   map('n', "'a", function() harpoon:list():select(1) end, { desc = 'Go to mark #1' })
@@ -714,17 +715,9 @@ if vim.env.TMUX then
       map('n', '<C-' .. key .. '>', '<cmd>Navigator' .. direction .. '<cr>')
     end
   end)
-elseif vim.env.REX_SESSION and vim.env.REX_BLOCK then
-  require('rex-navigator').setup()
+elseif vim.env.REX_BLOCK then
+  require('extensions.rex-navigator').setup()
 end
-
--- harpoonline (https://github.com/abeldekat/harpoonline)
-later(function()
-  add({ 'https://github.com/abeldekat/harpoonline' })
-  require('harpoonline').setup({
-    on_update = function() vim.cmd.redrawstatus() end,
-  })
-end)
 
 -- multicursor.nvim (https://github.com/jake-stewart/multicursor.nvim)
 later(function()

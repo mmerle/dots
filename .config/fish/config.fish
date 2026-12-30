@@ -4,7 +4,6 @@ set -gx XDG_DATA_HOME $HOME/.local/share
 set -gx XDG_STATE_HOME $HOME/.local/state
 
 set -gx PNPM_HOME "$XDG_DATA_HOME/pnpm"
-set -gx PATH "$PNPM_HOME" $PATH
 set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
 
 set -gx EDITOR nvim
@@ -22,6 +21,7 @@ fish_add_path "$HOME/.local/bin"
 fish_add_path /opt/homebrew/bin
 fish_add_path /opt/homebrew/sbin
 fish_add_path $CARGO_HOME/bin
+fish_add_path "$PNPM_HOME" "$PNPM_HOME/bin"
 
 # enable vi mode
 fish_vi_key_bindings
@@ -92,10 +92,3 @@ abbr mkdir 'mkdir -vp'
 # generated
 zoxide init fish | source
 source ~/.orbstack/shell/init2.fish 2>/dev/null || :
-
-# pnpm
-set -gx PNPM_HOME '/Users/mm/.local/share/pnpm'
-if test "$PATH[1]" != "$PNPM_HOME/bin"
-  set -gx PATH "$PNPM_HOME/bin" $PATH
-end
-# pnpm end

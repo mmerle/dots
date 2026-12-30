@@ -17,13 +17,14 @@ function M.navigate(key)
   local before = vim.api.nvim_get_current_win()
   vim.cmd.wincmd(key)
   if vim.api.nvim_get_current_win() ~= before or pending then return end
-  local session, block = vim.env.REX_SESSION, vim.env.REX_BLOCK
-  if not session or session == '' or not block or block == '' then return end
+  -- REX_BLOCK names the pane, and Rex finds its session from it.
+  local block = vim.env.REX_BLOCK
+  if not block or block == '' then return end
   local binary = vim.env.REX_BIN_DIR and (vim.env.REX_BIN_DIR .. '/rex') or 'rex'
   pending = true
   local ok, err = pcall(vim.system, {
     binary, '--autostart=false', '--timeout', '1s',
-    'do', '-s', session, '-b', block,
+    'do', '-b', block,
     'navigator_focus', 'direction=' .. target.direction,
   }, { text = true, timeout = 1250 }, vim.schedule_wrap(function(result)
     pending = false
@@ -62,7 +63,7 @@ function M.setup()
       { desc = 'Navigator: enter moving ' .. target.direction })
     vim.keymap.set('t', '<C-' .. key .. '>', function()
       if floating() or vim.bo.filetype == 'fzf' then return '<C-' .. letter .. '>' end
-      return '<C-\\><C-n><Cmd>lua require("rex-navigator").navigate("' .. letter .. '")<CR>'
+      return '<C-\\><C-n><Cmd>lua require("extensions.rex-navigator").navigate("' .. letter .. '")<CR>'
     end, { expr = true, desc = 'Navigator: ' .. target.direction })
   end
 end

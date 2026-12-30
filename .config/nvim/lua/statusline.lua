@@ -57,10 +57,7 @@ end
 
 -- harpoon
 local function harpoon_status()
-  local ok, Harpoonline = pcall(require, 'harpoonline')
-  if not ok then return '' end
-
-  return Harpoonline.format()
+  return require('extensions.harpoonline').format()
 end
 
 -- scrollbar
